@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design System – Premium Dark Purple + Polished Light Mode
+   ============================================================ */
+
+@layer base {
+  :root {
+    --background: 240 20% 3.5%;
+    --foreground: 240 10% 95%;
+    --card: 240 25% 6%;
+    --card-foreground: 240 10% 95%;
+    --popover: 240 25% 6%;
+    --popover-foreground: 240 10% 95%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 20% 12%;
+    --secondary-foreground: 240 10% 95%;
+    --muted: 240 20% 10%;
+    --muted-foreground: 240 10% 55%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 262 30% 18%;
+    --input: 240 20% 12%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 240 20% 3.5%;
+    --foreground: 240 10% 95%;
+    --card: 240 25% 6%;
+    --card-foreground: 240 10% 95%;
+    --popover: 240 25% 6%;
+    --popover-foreground: 240 10% 95%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 20% 12%;
+    --secondary-foreground: 240 10% 95%;
+    --muted: 240 20% 10%;
+    --muted-foreground: 240 10% 55%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 262 30% 18%;
+    --input: 240 20% 12%;
+    --ring: 262 83% 58%;
+  }
+
+  .light {
+    --background: 250 30% 98%;
+    --foreground: 240 25% 12%;
+    --card: 250 25% 95%;
+    --card-foreground: 240 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 25% 12%;
+    --primary: 262 83% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 252 20% 92%;
+    --secondary-foreground: 240 25% 12%;
+    --muted: 252 20% 92%;
+    --muted-foreground: 240 10% 42%;
+    --accent: 252 30% 93%;
+    --accent-foreground: 240 25% 12%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 252 25% 86%;
+    --input: 252 25% 88%;
+    --ring: 262 83% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* ── Hero gradient – DARK ─────────────────────────────────── */
+
+.dark .hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, hsl(262 83% 58% / 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 20% 60%, hsl(240 60% 40% / 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, hsl(280 60% 40% / 0.08) 0%, transparent 60%),
+    hsl(var(--background));
+}
+
+/* ── Hero gradient – LIGHT (rich lavender glow) ───────────── */
+
+.light .hero-gradient,
+:root .hero-gradient {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, hsl(262 80% 70% / 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 15% 70%, hsl(240 70% 80% / 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 85% 70%, hsl(290 70% 80% / 0.12) 0%, transparent 55%),
+    linear-gradient(180deg, hsl(250 40% 97%) 0%, hsl(250 30% 98%) 100%);
+}
+
+.dark .hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, hsl(262 83% 58% / 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 20% 60%, hsl(240 60% 40% / 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, hsl(280 60% 40% / 0.08) 0%, transparent 60%),
+    hsl(var(--background));
+}
+
+/* ── CTA gradient ─────────────────────────────────────────── */
+
+.dark .cta-gradient {
+  background: linear-gradient(135deg,
+      hsl(262 83% 20%) 0%,
+      hsl(262 60% 30%) 50%,
+      hsl(280 50% 22%) 100%);
+}
+
+.light .cta-gradient {
+  background: linear-gradient(135deg,
+      hsl(262 72% 52%) 0%,
+      hsl(262 65% 58%) 50%,
+      hsl(280 60% 55%) 100%);
+}
+
+/* ── Feature cards ────────────────────────────────────────── */
+
+.feature-card {
+  @apply relative overflow-hidden rounded-xl border bg-card p-6 transition-all duration-300;
+}
+
+.dark .feature-card {
+  border-color: hsl(262 30% 18% / 0.5);
+}
+
+.light .feature-card {
+  border-color: hsl(252 30% 88%);
+  box-shadow:
+    0 1px 3px hsl(262 40% 60% / 0.06),
+    0 4px 16px hsl(262 40% 60% / 0.04);
+}
+
+.feature-card:hover {
+  border-color: hsl(262 83% 58% / 0.4);
+}
+
+.dark .feature-card:hover {
+  box-shadow: 0 0 30px hsl(262 83% 58% / 0.1);
+}
+
+.light .feature-card:hover {
+  box-shadow:
+    0 4px 20px hsl(262 60% 60% / 0.12),
+    0 8px 40px hsl(262 60% 60% / 0.06);
+  transform: translateY(-2px);
+}
+
+.feature-card::before {
+  content: "";
+  @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      hsl(262 83% 58% / 0.06),
+      transparent 60%);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+/* ── Glass card ───────────────────────────────────────────── */
+
+.glass-card {
+  @apply backdrop-blur-xl;
+}
+
+.dark .glass-card {
+  background: hsl(var(--card));
+  border-color: hsl(262 30% 18% / 0.5);
+}
+
+.light .glass-card {
+  background: hsl(0 0% 100% / 0.8);
+  border-color: hsl(252 25% 86%);
+  box-shadow: 0 2px 12px hsl(262 40% 60% / 0.06);
+}
+
+/* ── Skeleton shimmer ─────────────────────────────────────── */
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--muted) / 0.5) 50%,
+      hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* ── Light mode specific enhancements ─────────────────────── */
+
+.light .hero-grid-overlay {
+  opacity: 0.04;
+  background-image:
+    linear-gradient(hsl(262 60% 60%) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(262 60% 60%) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
